@@ -1,1 +1,305 @@
 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b70">
+<title>Occaz Market - Le marché malin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#172b46;padding-bottom:80px}
+header{background:#123b70;color:white;padding:22px 17px 25px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#7ec8ff}
+.tagline{font-size:12px;color:#d4e7ff;margin-top:5px}
+.badge{background:#ffffff20;padding:8px 12px;border-radius:20px;font-size:12px}
+.search{margin-top:22px;background:white;border-radius:12px;display:flex;align-items:center;padding:0 13px}
+.search input{width:100%;border:0;outline:0;padding:15px 8px;font-size:14px;color:#172b46}
+.search span{font-size:19px}
+main{max-width:850px;margin:auto;padding:18px 14px}
+.welcome{background:linear-gradient(120deg,#dceeff,#f0f6ff);padding:20px;border-radius:16px;margin-bottom:22px}
+.welcome h2{font-size:21px;color:#123b70;margin-bottom:8px}
+.welcome p{font-size:13px;line-height:1.6;color:#53677f}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 13px}
+.section-title h2{font-size:18px;color:#123b70}
+.section-title small{color:#718096;font-size:12px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:3px 0 12px}
+.cat{border:1px solid #dce4ef;background:white;border-radius:22px;padding:10px 15px;white-space:nowrap;font-size:12px;color:#36516f;cursor:pointer}
+.cat.active{background:#123b70;color:white;border-color:#123b70}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border-radius:14px;overflow:hidden;border:1px solid #e7edf5;box-shadow:0 3px 12px #18385b0a}
+.photo{height:115px;background:linear-gradient(135deg,#e1edfa,#f4f7fb);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.fav{position:absolute;right:9px;top:9px;background:white;border:0;border-radius:50%;width:30px;height:30px;font-size:17px;cursor:pointer}
+.info{padding:12px}
+.info h3{font-size:14px;margin-bottom:7px;color:#213b59}
+.price{font-size:15px;color:#1260ae;font-weight:800;margin-bottom:7px}
+.location{font-size:11px;color:#8290a2}
+.contact{display:block;text-align:center;background:#eaf3ff;color:#12549a;text-decoration:none;border-radius:8px;padding:9px;margin-top:11px;font-size:12px;font-weight:bold}
+.empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:#718096;font-size:13px}
+.publish{background:#123b70;color:white;border:0;padding:13px 17px;border-radius:10px;font-weight:bold;cursor:pointer}
+.form-box{background:white;padding:17px;border-radius:15px;margin-top:20px;border:1px solid #e3eaf3}
+.form-box h2{font-size:18px;color:#123b70;margin-bottom:15px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px;color:#52657d}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dce4ef;border-radius:9px;font-size:14px;background:white;outline-color:#2877c8}
+.field textarea{resize:vertical;min-height:65px}
+.submit{width:100%;padding:14px;background:#123b70;color:white;border:0;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer}
+.note{font-size:11px;color:#8492a5;line-height:1.5;margin-top:12px}
+footer{text-align:center;padding:25px 12px;color:#8290a2;font-size:11px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;padding:10px 4px;z-index:10}
+nav button{background:none;border:0;color:#667990;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button span{font-size:20px}
+nav button.active{color:#12549a;font-weight:bold}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:145px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div>
+   <div class="logo">Occaz <span>Market</span></div>
+   <div class="tagline">Le marché malin du Bénin</div>
+  </div>
+  <div class="badge">🇧🇯 100% Bénin</div>
+ </div>
+ <div class="search">
+  <span>🔎</span>
+  <input id="search" type="search" placeholder="Rechercher un article...">
+ </div>
+</header>
+
+<main>
+ <section class="welcome">
+  <h2>Donnez une seconde vie aux objets !</h2>
+  <p>Achetez et vendez facilement des articles d'occasion près de chez vous. Trouvez de bonnes affaires au Bénin.</p>
+ </section>
+
+ <div class="section-title">
+  <h2>Explorer les catégories</h2>
+ </div>
+ <div class="categories" id="categories">
+  <button class="cat active" data-cat="Tous">Tout</button>
+  <button class="cat" data-cat="Téléphones">📱 Téléphones</button>
+  <button class="cat" data-cat="Électronique">💻 Électronique</button>
+  <button class="cat" data-cat="Mode">👕 Mode</button>
+  <button class="cat" data-cat="Maison">🏠 Maison</button>
+  <button class="cat" data-cat="Véhicules">🚗 Véhicules</button>
+  <button class="cat" data-cat="Autres">📦 Autres</button>
+ </div>
+
+ <section id="home">
+  <div class="section-title">
+   <h2>Annonces récentes</h2>
+   <small id="count"></small>
+  </div>
+  <div class="grid" id="products"></div>
+ </section>
+
+ <section class="form-box" id="publish">
+  <h2>＋ Publier une annonce</h2>
+  <form id="listingForm">
+   <div class="field">
+    <label>Nom de l'article *</label>
+    <input id="name" required maxlength="60" placeholder="Ex : Samsung Galaxy">
+   </div>
+   <div class="field">
+    <label>Catégorie *</label>
+    <select id="category" required>
+     <option value="">Choisir une catégorie</option>
+     <option>Téléphones</option>
+     <option>Électronique</option>
+     <option>Mode</option>
+     <option>Maison</option>
+     <option>Véhicules</option>
+     <option>Autres</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>Prix en FCFA *</label>
+    <input id="price" type="number" min="1" required placeholder="Ex : 25000">
+   </div>
+   <div class="field">
+    <label>Ville *</label>
+    <input id="city" required maxlength="40" placeholder="Ex : Cotonou">
+   </div>
+   <div class="field">
+    <label>Description</label>
+    <textarea id="description" maxlength="300" placeholder="Décrivez votre article..."></textarea>
+   </div>
+   <div class="field">
+    <label>Votre numéro WhatsApp *</label>
+    <input id="phone" type="tel" required placeholder="Ex : 229XXXXXXXX">
+   </div>
+   <div class="field">
+    <label>Emoji représentant l'article</label>
+    <select id="emoji">
+     <option>📦</option>
+     <option>📱</option>
+     <option>💻</option>
+     <option>🎧</option>
+     <option>👕</option>
+     <option>👟</option>
+     <option>🪑</option>
+     <option>🏠</option>
+     <option>🚗</option>
+     <option>🚲</option>
+     <option>📺</option>
+    </select>
+   </div>
+   <button class="submit" type="submit">Publier mon annonce</button>
+  </form>
+  <p class="note">Les annonces de cette version de démonstration sont enregistrées sur le navigateur de cet appareil. Elles ne sont pas encore visibles sur les téléphones des autres utilisateurs.</p>
+ </section>
+</main>
+
+<footer>
+ <strong>Occaz Market</strong><br>
+ Le marché malin du Bénin 🇧🇯<br><br>
+ © 2026 Occaz Market. Tous droits réservés.
+</footer>
+
+<nav>
+ <button class="active" onclick="goHome(this)"><span>🏠</span>Accueil</button>
+ <button onclick="goPublish(this)"><span>＋</span>Vendre</button>
+ <button onclick="showFavorites(this)"><span>♥</span>Favoris</button>
+</nav>
+
+<script>
+const samples = [
+ {id:1,name:"Téléphone Android",category:"Téléphones",price:35000,city:"Cotonou",emoji:"📱",phone:"",description:"Annonce de démonstration"},
+ {id:2,name:"Ordinateur portable",category:"Électronique",price:85000,city:"Abomey-Calavi",emoji:"💻",phone:"",description:"Annonce de démonstration"},
+ {id:3,name:"Chaussures",category:"Mode",price:8000,city:"Porto-Novo",emoji:"👟",phone:"",description:"Annonce de démonstration"},
+ {id:4,name:"Chaise de maison",category:"Maison",price:12000,city:"Cotonou",emoji:"🪑",phone:"",description:"Annonce de démonstration"}
+];
+
+let products = JSON.parse(localStorage.getItem("occazProducts") || "null") || samples;
+let favorites = JSON.parse(localStorage.getItem("occazFavorites") || "[]");
+let selected = "Tous";
+let onlyFavorites = false;
+
+const list = document.getElementById("products");
+const search = document.getElementById("search");
+
+function money(n){
+ return Number(n).toLocaleString("fr-FR")+" FCFA";
+}
+
+function save(){
+ localStorage.setItem("occazProducts",JSON.stringify(products));
+ localStorage.setItem("occazFavorites",JSON.stringify(favorites));
+}
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function render(){
+ const q=search.value.toLowerCase().trim();
+ const filtered=products.filter(p=>
+  (selected==="Tous"||p.category===selected) &&
+  (!onlyFavorites||favorites.includes(p.id)) &&
+  (p.name.toLowerCase().includes(q)||p.city.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))
+ );
+ document.getElementById("count").textContent=filtered.length+" article(s)";
+ if(!filtered.length){
+  list.innerHTML='<div class="empty">Aucune annonce trouvée.<br>Essayez une autre recherche.</div>';
+  return;
+ }
+ list.innerHTML=filtered.map(p=>`
+ <article class="card">
+  <div class="photo">
+   ${safe(p.emoji)}
+   <button class="fav" onclick="toggleFav(${p.id})">${favorites.includes(p.id)?"❤️":"♡"}</button>
+  </div>
+  <div class="info">
+   <h3>${safe(p.name)}</h3>
+   <div class="price">${money(p.price)}</div>
+   <div class="location">📍 ${safe(p.city)} · ${safe(p.category)}</div>
+   <a class="contact" href="${p.phone?'https://wa.me/'+p.phone.replace(/\D/g,'')+'?text='+encodeURIComponent('Bonjour, je suis intéressé(e) par votre annonce : '+p.name):'#'}" ${p.phone?'target="_blank" rel="noopener"':'onclick="event.preventDefault();alert(\'Numéro du vendeur non disponible pour cette annonce de démonstration.\')"'}>
+   Contacter le vendeur
+   </a>
+  </div>
+ </article>`).join("");
+}
+
+function toggleFav(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ save();
+ render();
+}
+
+function goHome(btn){
+ onlyFavorites=false;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("home").scrollIntoView({behavior:"smooth"});
+ render();
+}
+
+function goPublish(btn){
+ onlyFavorites=false;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("publish").scrollIntoView({behavior:"smooth"});
+}
+
+function showFavorites(btn){
+ onlyFavorites=true;
+ selected="Tous";
+ document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat==="Tous"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("home").scrollIntoView({behavior:"smooth"});
+ render();
+}
+
+document.querySelectorAll(".cat").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  selected=btn.dataset.cat;
+  onlyFavorites=false;
+  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+ });
+});
+
+search.addEventListener("input",render);
+
+document.getElementById("listingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const phone=document.getElementById("phone").value.replace(/\D/g,"");
+ if(phone.length<8){
+  alert("Veuillez vérifier votre numéro WhatsApp.");
+  return;
+ }
+ const p={
+  id:Date.now(),
+  name:document.getElementById("name").value.trim(),
+  category:document.getElementById("category").value,
+  price:Number(document.getElementById("price").value),
+  city:document.getElementById("city").value.trim(),
+  description:document.getElementById("description").value.trim(),
+  phone:phone,
+  emoji:document.getElementById("emoji").value
+ };
+ products.unshift(p);
+ save();
+ this.reset();
+ selected="Tous";
+ onlyFavorites=false;
+ document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat==="Tous"));
+ render();
+ alert("Votre annonce a été ajoutée sur cet appareil !");
+ document.getElementById("home").scrollIntoView({behavior:"smooth"});
+});
+
+render();
+</script>
+</body>
+</html>
